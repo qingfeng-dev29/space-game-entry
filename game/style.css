@@ -1,0 +1,80 @@
+/* Kestrel Drift — cockpit styling: dark glass panels over the starfield,
+   phosphor-cyan readouts, amber warnings. System fonts only, no downloads. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060d;
+  color: #cfe8ef;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+.panel {
+  position: fixed;
+  background: rgba(6, 16, 26, 0.78);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  z-index: 3;
+}
+.hud-title { font-size: 11px; letter-spacing: 2px; color: #5eead4; margin-bottom: 6px; }
+.hud-label { font-size: 10px; letter-spacing: 1px; color: #7fa6b3; }
+.hud-value { font-size: 13px; color: #eafcff; text-align: right; }
+
+#hud { top: 14px; left: 14px; width: 228px; }
+.fuel-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#fuel-bar { flex: 1; height: 12px; background: #0b2231; border: 1px solid rgba(94, 234, 212, 0.4); border-radius: 3px; overflow: hidden; }
+#fuel-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #0e7490, #22d3ee); transition: width 0.2s; }
+#fuel-fill.low { background: linear-gradient(90deg, #b45309, #f59e0b); }
+#fuel-fill.critical { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+#fuel-num { font-size: 15px; min-width: 34px; text-align: right; color: #eafcff; }
+.hud-grid { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; align-items: baseline; }
+
+#target { top: 14px; left: 50%; transform: translateX(-50%); width: 250px; text-align: left; }
+#target-name { font-size: 14px; color: #fde68a; margin-bottom: 3px; }
+#target-info { font-size: 11px; line-height: 1.5; color: #a8c6cf; white-space: pre-line; }
+
+#log-panel { top: 14px; right: 14px; width: 292px; max-height: 46vh; display: flex; flex-direction: column; }
+#log-list { list-style: none; margin: 0; padding: 0; overflow: hidden; font-size: 11px; line-height: 1.45; }
+#log-list li { padding: 3px 0; border-top: 1px solid rgba(94, 234, 212, 0.12); color: #b9d9e2; }
+#log-list li:first-child { border-top: none; }
+#log-list li .log-time { color: #5eead4; margin-right: 6px; }
+#log-list li.good { color: #a7f3d0; }
+#log-list li.warn { color: #fcd34d; }
+#log-list li.relic { color: #f0abfc; }
+
+#banner {
+  position: fixed; top: 19%; left: 50%; transform: translateX(-50%);
+  font-size: 30px; letter-spacing: 4px; color: #fde68a;
+  text-shadow: 0 0 18px rgba(253, 230, 138, 0.55);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 4; text-align: center;
+}
+#prompt {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  font-size: 14px; letter-spacing: 1px; color: #eafcff;
+  background: rgba(6, 16, 26, 0.8); border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 6px; padding: 8px 16px; pointer-events: none; z-index: 3;
+  opacity: 0; transition: opacity 0.2s; white-space: nowrap;
+}
+#prompt.on { opacity: 1; }
+
+#overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(2, 6, 14, 0.45); z-index: 5;
+}
+#overlay.hidden { display: none; }
+#overlay-card {
+  max-width: 620px; margin: 0 20px; text-align: center;
+  background: rgba(5, 13, 22, 0.88); border: 1px solid rgba(94, 234, 212, 0.5);
+  border-radius: 12px; padding: 30px 38px;
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.15);
+}
+#overlay-title { margin: 0 0 6px; font-size: 40px; letter-spacing: 8px; color: #eafcff; font-weight: 600; }
+#overlay-body { font-size: 13.5px; line-height: 1.75; color: #a8c6cf; white-space: pre-line; }
+#overlay-action { font-size: 14px; letter-spacing: 2px; color: #fde68a; margin-top: 14px; }
+
+/* Read aloud, never shown: the line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Drift — a deep-space survey game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Kestrel Drift: pilot the survey skiff Kestrel through the Vessikar Reach, scan and survey its planets, recover five star relics before your fuel runs out"></canvas>
+
+<div id="hud" class="panel">
+  <div class="hud-title">KESTREL · SURVEY SKIFF</div>
+  <div class="fuel-row">
+    <span class="hud-label">FUEL</span>
+    <div id="fuel-bar"><div id="fuel-fill"></div></div>
+    <span id="fuel-num">100</span>
+  </div>
+  <div class="hud-grid">
+    <span class="hud-label">SAMPLES</span><span id="samples-num" class="hud-value">0</span>
+    <span class="hud-label">RELICS</span><span id="relics-num" class="hud-value">0 / 5</span>
+    <span class="hud-label">CHARTED</span><span id="charted-num" class="hud-value">0 / 11</span>
+    <span class="hud-label">TIME</span><span id="time-num" class="hud-value">00:00</span>
+    <span class="hud-label">SPEED</span><span id="speed-num" class="hud-value">0</span>
+  </div>
+</div>
+
+<div id="target" class="panel">
+  <div class="hud-title">TARGET</div>
+  <div id="target-name">— no target —</div>
+  <div id="target-info">Click a planet to track it.<br>Space or right-click: scan ping.</div>
+</div>
+
+<div id="log-panel" class="panel">
+  <div class="hud-title">SHIP'S LOG</div>
+  <ul id="log-list"></ul>
+</div>
+
+<div id="banner"></div>
+<div id="prompt"></div>
+
+<div id="overlay">
+  <div id="overlay-card">
+    <h1 id="overlay-title">KESTREL DRIFT</h1>
+    <p id="overlay-body"></p>
+    <p id="overlay-action"></p>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
