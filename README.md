@@ -1,3 +1,8 @@
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/qingfeng-dev29/space-game-entry/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/qingfeng-dev29/space-game-entry/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[make.fun bounty: best-space-exploration-game-20261204-1200](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+
 # Kestrel Drift
 
 A deep-space survey game in plain static files — no build step, no libraries,
